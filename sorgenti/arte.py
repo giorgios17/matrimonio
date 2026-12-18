@@ -111,17 +111,50 @@ def couple(blink=False):
             if x>mx+6: put(im,x,my+j,PAL['v' if edge or pizzo or (x%4==0 and j>12) else 'V'])
     blit(im,m,mx,my); blit(im,g,0,gy)
     return im
-def dietro(w,h,phase=0,seed=4):
+# --- momenti della giornata: moltiplica e aggiunge colore a tutto cio' che non e' cielo o luce
+TEMI={
+ 'giorno':{'cielo':['#4d97d8','#5fa4dd','#74b1e3','#8bc0e8','#a5d0ee','#c3e1f1'],'veli':('#83b9e6','#b9dbf3')},
+ 'tramonto':{'cielo':['#5a5f9f','#8470a8','#b97fa6','#e88f86','#f7b06f','#fcd488'],'veli':('#a884b4','#ffc49a'),
+   'fondo':((.94,.74,.74),(26,8,14)),'fronte':((.98,.83,.78),(14,4,8)),'noi':((1,.91,.84),(6,0,2))},
+ 'sera':{'cielo':['#0f1533','#151d42','#1d2853','#283664','#354674','#465883'],'veli':('#222e5a','#4a5c8c'),
+   'fondo':((.30,.36,.56),(6,9,24)),'fronte':((.42,.45,.66),(6,8,20)),'noi':((.90,.81,.84),(10,4,2))},
+}
+def grada(im,tema,parte):
+    """Applica la luce del momento a un livello gia' disegnato."""
+    if parte not in TEMI[tema]: return im
+    m,a=TEMI[tema][parte]; px=im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            q=px[x,y]
+            if q[3]: px[x,y]=tuple(min(255,int(q[i]*m[i]+a[i])) for i in range(3))+(q[3],)
+    return im
+def luce(im,x,y,col,f):
+    """Sfuma un pixel verso il colore di una luce (anche sul trasparente)."""
+    if not(0<=x<im.width and 0<=y<im.height): return
+    k=tuple(int(col[i:i+2],16) for i in(1,3,5)); p=im.getpixel((x,y))
+    if p[3]==255: im.putpixel((x,y),tuple(int(p[i]+(k[i]-p[i])*f) for i in range(3))+(255,))
+    else: im.putpixel((x,y),k+(max(p[3],int(255*f)),))
+def dietro(w,h,phase=0,tema='giorno',seed=4):
     """Cielo, Etna nella foschia, costa siciliana, Stretto."""
     im=Image.new('RGBA',(w,h)); R=random.Random(seed); hor=h-46
-    bands=['#4d97d8','#5fa4dd','#74b1e3','#8bc0e8','#a5d0ee','#c3e1f1']
+    bands=TEMI[tema]['cielo']; veli=TEMI[tema]['veli']
     for y in range(h):
         t=min(.999,y/hor)*6; b=int(t)
         for x in range(w):
             put(im,x,y,bands[b+1] if b<5 and t-b>.82 and (x+y)%2==0 else bands[b])
     for x0,y0,l in [(4,24,9),(9,25,12),(w-30,13,14),(w-24,14,10),(w-16,31,8),(30,29,9)]:   # velature
         for k in range(l):
-            if k%5!=3: put(im,x0+k,y0,'#b9dbf3' if y0>20 else '#83b9e6')
+            if k%5!=3: put(im,x0+k,y0,veli[y0>20])
+    if tema=='sera': notte(im,w,hor,phase)
+    if tema=='tramonto':                  # sole che scende dietro la Sicilia
+        sx,sy=w//2+19,hor-16
+        for y in range(sy-13,sy+14):
+            for x in range(sx-13,sx+14):
+                q=(x-sx)**2+(y-sy)**2
+                if q<=30: put(im,x,y,'#fffbe0' if q<=12 else '#fff0b8')
+                elif q<=80: luce(im,x,y,'#ffe9a0',.45)
+                elif q<=165 and (x+y)%2: luce(im,x,y,'#ffd890',.35)
+    cielo=im; im=Image.new('RGBA',(w,h))
     # Etna estivo: cima scura di lava, pendii dolci, base sfumata nella foschia
     cx=w//2+3
     for x in range(w):
@@ -184,7 +217,41 @@ def dietro(w,h,phase=0,seed=4):
         chiaro=i%4==0
         for k in range(l): put(im,x+k,y,'#cfe8f5' if chiaro else '#62a6d8')
         for k in range(1,l): put(im,x+k,y+1,'#1f5c98')
-    return im
+    grada(im,tema,'fondo'); L=random.Random(9)
+    if tema=='tramonto':                  # scia del sole sull'acqua
+        for y in range(hor,h-20):
+            q=2+(y-hor)//4; n=y-hor
+            for k in range(1 if n%3 else 2):
+                l=2+(n*5+k*3)%(2+q//2); x0=w//2+19-q+(n*7+k*5+(0,1,2,1)[(phase+n)%4])%(2*q)
+                for x in range(x0,x0+l): put(im,x,y,'#fff0bd' if n<3 or n%4==0 else '#ffc983')
+            x=L.randrange(w)+(phase%2)
+            for k in range(3): put(im,x+k,y,'#f3a888')
+    if tema=='sera':
+        for x in range(w):                # finestre accese e riflessi
+            if L.random()<.36:
+                g=L.choice(['#ffdf8a','#ffcf70','#fff0bd','#ffb765']); put(im,x,hor-1-L.randrange(2),g)
+                for j in range(1,L.choice([3,5,7])):
+                    if (j+x+phase)%3: luce(im,x,hor+j,g,.62-j*.07)
+        for _ in range(9): put(im,L.randrange(w),hor-4-L.randrange(3),'#ffcf70')
+        for x in range(cx-1,cx+2): put(im,x,hor-20,'#f0653a' if (x+phase)%3 else '#ffa04d')     # bagliore del cratere
+        for x in range(cx-2,cx+4): luce(im,x,hor-22,'#f0653a',.28)
+        for y in range(hor+2,h-20,2):     # riflesso della luna
+            for k in range(L.choice([1,2,3,4])): put(im,w//2-15+k-(phase+y)%3,y,'#93a6d4')
+    cielo.alpha_composite(im); return cielo
+def notte(im,w,hor,phase):
+    R=random.Random(21)
+    for i in range(int(w*.62)):
+        x=R.randrange(w); y=R.randrange(hor-18)
+        put(im,x,y,'#ffffff' if (i+phase)%4 and i%3 else '#8d9bd0')
+        if i%14==0 and phase%2:
+            for a,b in((1,0),(-1,0),(0,1),(0,-1)): put(im,x+a,y+b,'#7482ba')
+    mx,my=w//2-14,16
+    for y in range(-11,12):
+        for x in range(-11,12):
+            q=x*x+y*y
+            if q<=26: put(im,mx+x,my+y,'#fdf6d8' if (x*5+y*3)%11 or q>18 else '#e6dcb8')
+            elif q<=60: luce(im,mx+x,my+y,'#b9c4ee',.22)
+            elif q<=120 and (x+y)%2: luce(im,mx+x,my+y,'#b9c4ee',.14)
 def scurisci(im,x,y,f=.86):
     if 0<=x<im.width and 0<=y<im.height:
         r,g,b,a=im.getpixel((x,y))
@@ -236,7 +303,7 @@ def lampione(im,cx,base):
                 if c!='.': put(im,x+i,y+j,'#ffffff' if c=='w' else '#cbd9e6')
         put(im,x+1,y+4,F)
     globo(cx-1,top); globo(cx-7,top+11); globo(cx+4,top+11)
-def davanti(w,h,phase=0):
+def davanti(w,h,phase=0,tema='giorno',ombra=23):
     """Palme, ringhiera in ferro battuto, pilastrini, lampioni, lastricato."""
     im=Image.new('RGBA',(w,h)); sea=h-22; c=w//2
     palma(im,-1,h-70,sea,17,phase,2); palma(im,w-2,h-60,sea,13,(phase+2)%4,1)
@@ -261,11 +328,32 @@ def davanti(w,h,phase=0):
         for k in range(-9,10): put(im,round(c+(k+.5)*(5+(y-sea)*.45)),y,'#9d9a9c')
     for s in(-1,1):
         pilastro(im,c+s*29,sea-15,sea+2); lampione(im,c+s*29,sea-15)
+        if tema=='sera': continue
+        v=-1 if tema=='tramonto' else 1       # al tramonto il sole e' dall'altra parte
         for j in range(9):
-            for x in range(-4+j,5+j-j//3): scurisci(im,c+s*29+x+1,sea+2+j,.84)
-        for j in range(9,20): scurisci(im,c+s*29+j+1,sea+2+j,.84); scurisci(im,c+s*29+j+2,sea+2+j,.84)
+            for x in range(-4+j,5+j-j//3): scurisci(im,c+s*29+v*(x+1),sea+2+j,.84)
+        for j in range(9,20): scurisci(im,c+s*29+v*(j+1),sea+2+j,.84); scurisci(im,c+s*29+v*(j+2),sea+2+j,.84)
+    shadow(im,c,h-7,ombra); grada(im,tema,'fronte')
+    if tema!='giorno':
+        for s in(-1,1):
+            lx,top=c+s*29,sea-50
+            for gx,gy in((lx-1,top),(lx-7,top+11),(lx+4,top+11)):
+                if tema=='sera':
+                    for y in range(gy-5,gy+9):
+                        for x in range(gx-5,gx+9):
+                            q=(x-gx-1.5)**2+(y-gy-1.5)**2
+                            if q<14: luce(im,x,y,'#ffd27a',.42)
+                            elif q<34: luce(im,x,y,'#ffc25e',.17)
+                for j,g in enumerate(['.ww.','wwwv','wwvv','.vv.']):
+                    for i,k in enumerate(g):
+                        if k!='.': put(im,gx+i,gy+j,'#fffbe0' if k=='w' else '#ffdf8f')
+            if tema=='sera':              # luce calda sul lastricato
+                for y in range(sea-14,h):
+                    for x in range(lx-24,lx+25):
+                        q=((x-lx)/24)**2+((y-sea-6)/15)**2
+                        if q<1 and (q<.6 or (x+y)%2) and 0<=x<w and im.getpixel((x,y))[3]==255: luce(im,x,y,'#ffc877',.34*(1-q)+.05)
     return im
-def extra():
+def extra(tema='giorno'):
     t='''
 ...............rr.........
 ...............kk...w.....
@@ -291,26 +379,33 @@ ff.fffrrrrrrrrrrrrrrrrrrf.'''.strip('\n').split('\n')
         for x in range(24):
             if y<7 and any((x-cx)**2+((y-cy)*1.15)**2<=q*q for cx,cy,q in((5,5,3.2),(10,3.4,3.7),(15,4.2,3.3),(19.5,5.2,2.8))):
                 put(n,x,y,'#ffffff' if y<4 or (y==4 and x%2) else '#e2eef7' if y<6 else '#c9deee')
+    for q in(a,g,n): grada(q,tema,'fronte' if q is not n else 'fondo')
+    if tema=='tramonto':
+        for x in range(24):
+            for y in range(8):
+                if n.getpixel((x,y))[3]: put(n,x,y,['#ffe0b0','#ffd0a4','#fbb795','#e79a94','#c9829c'][min(4,y//2+(y>5))])
+    if tema!='giorno':                    # luci di bordo
+        for y,riga in enumerate(t):
+            for x,ch in enumerate(riga):
+                if ch in'by': put(a,x,y,'#ffe08c' if (x+y)%5 else '#fff4cc')
     return {'traghetto':a,'gabbiano':g,'nuvola':n}
 def shadow(im,cx,y,r):
     for x in range(cx-r,cx+r+1):
         for j in(-1,0,1):
             if abs(x-cx)<r-abs(j)*3: put(im,x,y+j,'#a3a0a2')
 if __name__=='__main__':
-    os.makedirs(OUT,exist_ok=True); W,H=84,104
-    c=[couple(),couple(True)]
-    for nome,f in(('dietro',dietro),('davanti',davanti)):
-        strip=Image.new('RGBA',(W*4,H))
-        for p in range(4):
-            s=f(W,H,p)
-            if f is davanti: shadow(s,W//2,H-7,24)
-            strip.paste(s,(p*W,0))
-        strip.save(f'{OUT}/{nome}.png')
-    c[0].save(OUT+'/noi.png'); c[1].save(OUT+'/noi-occhi.png')
-    e=extra()
-    for k,v in e.items(): v.save(f'{OUT}/{k}.png')
-    w,h=74,111
-    s=dietro(w,h,1); s.alpha_composite(e['nuvola'],(22,17)); s.alpha_composite(e['traghetto'],(22,h-52));
+    W,H=84,104
+    for tema in TEMI:
+        D=f'{OUT}/{tema}'; os.makedirs(D,exist_ok=True)
+        for nome,f in(('dietro',dietro),('davanti',davanti)):
+            strip=Image.new('RGBA',(W*4,H))
+            for p in range(4): strip.paste(f(W,H,p,tema) if f is dietro else f(W,H,p,tema,24),(p*W,0))
+            strip.save(f'{D}/{nome}.png')
+        grada(couple(),tema,'noi').save(D+'/noi.png'); grada(couple(True),tema,'noi').save(D+'/occhi.png')
+        for k,v in extra(tema).items(): v.save(f'{D}/{k}.png')
+    # disegno del bigliettino, di giorno
+    w,h=74,111; e=extra()
+    s=dietro(w,h,1); s.alpha_composite(e['nuvola'],(22,17)); s.alpha_composite(e['traghetto'],(22,h-52))
     for x,y in((30,9),(44,32)): s.alpha_composite(e['gabbiano'].crop((0,0,7,4)),(x,y))
-    f=davanti(w,h,0); shadow(f,37,104,23); s.alpha_composite(f); s.alpha_composite(c[0],(15,70))
+    s.alpha_composite(davanti(w,h)); s.alpha_composite(couple(),(15,70))
     s.convert('RGB').save(OUT+'/cartolina.png')
