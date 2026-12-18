@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giorgio & Martina · 13 giugno 2027</title>
+<meta name="description" content="Ci sposiamo! Tutte le info e la conferma di presenza.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAjCAYAAADv0ujUAAAEMUlEQVR4nOWYa0gVQRTHz734SCqtSHpokJVpplD5yauRiBW9MKmQCikoi7JCCoIyPyl9CArpSRlU2APRFAkro272QetDt4LILr4S0jSMSgsUjYwz3rPMzs7O7hXFD/1h2N1zZvb+5uyZObvXAQq5Fi0bNvM1tLxzwATIoQINmTIIsZEzdT5vxzd27P8dNCHgDhmsDFQGTeBW0C7Fk/J30g4ZLIqACc4s0ipolw+0908/u148f6HO39Teyo5hASG2wQPMHARUU3qGHTdkH7e6lwG21wSUhHaEpn44xgraIctbgjQTDy/LZRlsU3sreB6c1cYlbjpm8FO0VdC6CNuBRfF9EJ6gzXTvwkGDDeER+kjpbUiNnA51HT/g0Mok5hvq/c6C193WCfOWJ+jgnTDOavJFzkoEayUnPUJ3VZHOgZGT5a3MjmPNdgIPlwYyX9LPBoiPirUFqwGjerwfdY/66dsP0N0zYBgg2nEMjlVp++HLrJnZVZOSAmOSZ524o3PER8pXtsyOY1ULpfJ5DTQ1e23bVdItukuFRbBvWw4Exs4Cz+Pzmp0iGB67RGcf8n6Fa+Ullj8S78fk/QJGISw/AZlyC04Z+pppyPsVXhXna33FyaMfm0yzF0TA57fvh/mdwgCMkASEOlr2Uuc/l5VkOSFegdyk6gruwtqqkdSrzdwJqYU7bE1aWZq3rJhk6LR0cAE7fghqM/juvxkw5C9fOFD8okJoFMKKRYQKxwuPW7sW92LT+i8DF0FRKtjFvtIrQvPiKx5f7QjaEpiHrm+sY9cd1SMLKzIjhx2T41KlsDywCIAS9/q0zJHUEyeoAg6QgfZFJOtuXFv0jB33+IDJ7wIYNgPnYd0CKInsCI7Qdqqik4dFEIIJnxsFCavzDQPQhj4CxyarcuIbWnBMCmtm17IxJNwpDMC8QjvroefLJw2MF9rct/ayPjJhtDGqZtEKloCSxHSQSfnyg9Co9JO/WCPb7it5qmEadBiXDpT3vMiGfai/CtYSGJW26zo8PT2VNTxHeSonWw0z5HX04WXw89JDdo4TxnO08SorL4VRf3GQMKJ34tK189Fov7sCiv+ugWm560egfWG6eaCYXYekh9q+l6334Rubq/yGxYVY31jH8vVq2ladj4dHWOyDfbO2ZfsH/PriOtZEbbysf3RW/UUFx6RAnvMJA0RQEtrMFqDsncIAPFai6JK6mpvZ4ydYOqINfaSK6hJYlZgGKhnKKp2LxUMUv62JH6Ai7JzoaOW9+D54vjUjR1fpMMJU8XSLjn5YLAQEJ05iIv6uco7lzcTojkYYaVVqjPtX81jLOZ7R7bKRvyjswy8+VZT/zwi7xiB3RVGUxWLilL6A9/fBcMsjrZF4G/YRdxP+sYpbFZj0kYnssnSSvkuEhchru5kdt7fkuFTlf8CjFd47MGyGdv0PhDBg8wTNw50AAAAASUVORK5CYII=">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+<script>
+/* ===== DATI DA COMPLETARE ===== */
+const DATI = {
+  modulo: "https://script.google.com/macros/s/AKfycbz7NPa5oLZ__2hcvgHazGxBeSYTZHkC51AeX5TYk1PmpzhX5zMfYSI978_JIOiHEvIj1w/exec",              // indirizzo dell'app web di Google (finisce con /exec)
+  entroIl: "",             // es. "30 aprile 2027"
+  luogo: "Casale 1890 – Tenuta Tramontana",
+  indirizzo: "Contrada Mirto, 89135 Sambatello (RC)",
+  programma: [["Ore 18", "Rito civile"], ["A seguire", "Ricevimento"]],
+  note: ""                 // es. parcheggio, navetta
+};
+</script>
+<style>
+:root{--ink:#3a2430;--soft:#75606a;--paper:#fff8ee;--line:#e3cdb6;--navy:#2c3f6b;--pink:#f2a0b5;--wine:#9c2f48}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Nunito,system-ui,sans-serif}
+h1,h2{font-family:"Pixelify Sans",monospace;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.scena{position:relative;width:100%;aspect-ratio:84/104;overflow:hidden;background:#a9d8e4;border:0;padding:0;display:block;cursor:pointer}
+.scena *{image-rendering:pixelated}
+.mare,.davanti{position:absolute;inset:0;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVAAAABoCAYAAACntqitAAAHV0lEQVR4nO3dTWgcZRzH8dklNChKsbVqQFoFBcWDtSAqFS16a1Epvp82lOq1FvHYi8WXi2hEUKRIxENLUaRoPYitIikqRfRQseohtJZE+xIrqSkpgvJMfeLsZCc7z3+fmXlevh9IJ7M7mZ359f/899nZbtN64M2j/yQAAGNt8x8BANBAAWAAzEABQIgGCgBCNFAAEKKBAoAQDRQAhGigACBEAwUAofbIFcPpNyzJgTpgHNAHho3GQXv6j/l0hSU5UAeMA/rAvNE4aD29Z5LPwgOAANdAAUCIBgoAQjRQABCigQKAEA0UAIRooAAgRAMFACEaKAAI0UABQKh97YqLn+lkSQ7UAeOAPjBsNA7aJ2bm0xWW5EAdMA7oA/NG46D1/KdTfBYeAAS4BgoAQjRQABCigQKAEA0UAIRooAAgRAMFACEaKAAIDSUB237PqkW3vfrlqUaOJQTkSZ4u297AeE9noKtXLkt8X6rw8l86wA9++HNh2fRx+rIkT/J0oQ5dr88h9cfxMxcSH5cP37I8yVKhuXBcvi7JkzxdqMPjHtVna/zb0959lFMHqZ9hQJ4uoT7jydObN5E661YufK+C1GHev+bSBo/KX+RJni7reDLenZ+BZoPs5cSZ8+nywLG5mo7Ib+RJni7reDbenW2g/YLMB6q5EqxryJM8XdbxdLw710DLBlkUqCvBuoI8ydNlHc/HuxMN1DTEMoHG3EjJkzxd1glovDfaQAcJsmygMTVS8iRPl3UCHO+1N1AbIUoCDbWRkid5uqwT+Hhv1xlkmTDf+PhHo/2+99lPRttP/fKrc/8UQoI8ydNlnUjGe6UNVAU4O3WyK8h8YGp9qRBNt88HrNZ7ha5C9a2Rkid5uqwT4XhPG+iaFRf/TxEbSxWgqyH22l49Q6kv2znYWpIneVKf7o73tvrj2MzfySDLI0em0oG+4brltTXN/H0mIfbaXoV6w+XLBsrB1pI8yZP69GO8tz6fPGv8JpIa4K6Y/Wu+kv3edcf1SV3IkzxNUZ9u5Fmqgbo0wOtqoFUWK3mSp03UZ3N59mygLg/wJhrooIVKnuRZB+qz/jxbO3a9nTbQq66+W/xAJ3+f6FofZF91NNDz5w4vef8ll90uDvfggb3pkjzJk/oMf7wPTZ86/d+35ZtgvmH+vw9topFmWjbIxcfbbSQ53DfYr76Z7BkueZIn9RnPeG9tfenFntdAR1ZdWbizfgdUtB/TZppv1L0UnXSvZx2T4+6XQZGixyBP8syiPsMY74UNtAr6AMvObssEUHTSpuH5iDzJ02UjEYz3Whuo7dkYyLMK1Cd5Ov1rjWmS5Oky6pM8y2qfm51LXt/yYKKWZb/6bZ+9X31vun2/x9K35Zcm+y173kXHv9R5kSd5Up9zUYz39jvbnki2jO1Jdr+wM+2oeqluV956dF1Xx9XbF1HbZ+9X3/faXu1HPVZ+/2pbfZ/60uvqK7utvi97m95G36Z/Vrkw9fOiY8ie91Lnoo8/n0nReZEneVKfcYz31r0vTzT+P9IDgI8qvQa69qZruta/P/pbEorXRm/rWh//errScww5y6UyreI8Y81SoT7tZSmagRYVX/b2EAuyCv0GMpmSZZMY6/2VaqD5IDUapRyZ2hfDzLIuZGnxJfzonSNd68+Mf5f48BdZVRFkp/TSLJrI1EYetjO1kWVhpjU00Gjqs8Yno7WCXKpu+EWZevUmUpnC4GWvvUzJ0l6mZBlmfbZufe4j6w10w/qbu9a/OGT2i6N8kz1f2+cac5ZqFjT6ysFKHyPkTPNZpssK8ow500oaaJ3Gn72va72qAokBWZKpD8YdGvPeN1AAiOqz8L6I5WVJnciUTEOqz4UZqO3reHp/TTSd7BS/jul9Pruqrok2kWndWRadK5nayTRbO4x5OZ0dL+EBQGho7uyM8Q9t3LQ+XX6y/9CS2+3d+Ui6fGzH+0lI9Plr/XIosy+yXJylysYk29iz1KjP+jJt3fjUu86/iVR2YPSTHzi29usT2+esM9WfDybLwbOkPhPrY72q+veigQKAi3gXvs9UXYtpZuXyS8rYUZ/25GejkjoVz0D1FFmr8npS9sRcGHxVNQQyJVMbqM/6sjRqoHVfM+zXOF1rrCaauv4aYqZNX8suyszHLF2tz42OZtla/fiYE9dA941tTZcPbdvV9KEEg0zJ0kX7AhrrzjRQAAjuTST9bJH9pyof7t5f7VF5IptNmWfTXttvfnJTuiRTs0zJstr6ZKyXy7LUDDSkKXfTyJJMfUCdBvoSXs/YtEFmbtlnlZifIMiUTF222eExX2kDbfrlaTZ4318ik2U4mYZUl7Fn6t0MFAC8+ySS7vD5XzYlmQI3PZuq6iK8qXymgzxG7JnazDL2TG2O9dCzZAYKAEJt6Q8CQOxooAAgRAMFACEaKAAI0UABQIgGCgBCNFAAEKKBAoAQDRQAhGigACBEAwUAIRooAAjRQAFAiAYKAEI0UAAQooECgBANFACEaKAAIEQDBYBE5l+2JYDrF9Gm3AAAAABJRU5ErkJggg==) 0 0/400% 100%;animation:mare 2.4s steps(4,jump-none) infinite}
+.davanti{background-image:url(data:image/png;base64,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);animation-duration:3.2s}
+.nuvola,.traghetto,.gabbiano{position:absolute}
+.nuvola{width:28.57%;top:15%;animation:passa 70s linear -28s infinite}
+.nuvola.b{top:27%;width:20%;animation-duration:95s;animation-delay:-75s}
+.traghetto{width:23.81%;top:51.9%;animation:passa 38s linear -15s infinite}
+.gabbiano{width:8.33%;aspect-ratio:7/4;top:9%;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAECAYAAAC+0w63AAAAH0lEQVR4nGP4DwUMSACbGE4AU4jPEJwGYtNEiE0yAAAPiTfJ5wwK7wAAAABJRU5ErkJggg==) 0 0/200% 100%;animation:ali .7s steps(2,jump-none) infinite,passa 17s linear -6s infinite}
+.gabbiano.b{top:32%;animation-duration:.8s,23s;animation-delay:0s,-14s}
+@keyframes ali{to{background-position-x:100%}}
+@keyframes passa{from{left:-30%}to{left:104%}}
+@keyframes mare{to{background-position-x:100%}}
+.noi{position:absolute;left:23.81%;top:60.58%;width:52.38%;animation:su 1.6s steps(1) infinite}
+.noi img{display:block;width:100%}
+.noi img+img{position:absolute;inset:0;opacity:0;animation:occhi 4.2s steps(1) infinite}
+@keyframes occhi{0%,95%{opacity:0}96%,99%{opacity:1}}
+.scena.ciao .noi{animation:salto .32s steps(2) 3}
+@keyframes salto{50%{transform:translateY(-6%)}}
+.cuore{position:absolute;pointer-events:none}
+.cuore{width:8.33%;animation:vola 1.5s steps(12) forwards}
+@keyframes vola{to{transform:translateY(-420%);opacity:0}}
+main{max-width:480px;margin:auto;padding:28px 22px 48px}
+header{text-align:center}
+h1{font-size:clamp(34px,10.5vw,46px)}
+h1 span{color:var(--wine)}
+header p{margin:10px 0 22px;font-size:18px}
+h2{font-size:27px;margin:44px 0 14px}
+.btn{display:block;width:100%;padding:15px 20px;border:0;background:var(--navy);color:#fff;font:700 17px Nunito,sans-serif;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #1b2848}
+.btn:active{transform:translateY(4px);box-shadow:none}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+dl{margin:0}
+.posto{display:grid;grid-template-columns:104px 1fr;padding:13px 0;border-top:2px solid var(--line)}
+.posto:last-child{border-bottom:2px solid var(--line)}
+dt{font-weight:700}dd{margin:0}
+.luogo{margin:18px 0}.luogo span{color:var(--soft)}
+.btn.chiaro{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:0 4px 0 var(--navy)}
+label,legend,.et{font-weight:700;display:block;margin-bottom:6px;padding:0}
+fieldset{border:0;padding:0;margin:0}
+form>*{margin-bottom:20px!important}
+input:not([type=radio]),textarea{width:100%;padding:13px;border:2px solid var(--ink);border-radius:0;background:#fff;color:inherit;font:inherit}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scelte label{position:relative;margin:0}
+.scelte input{position:absolute;opacity:0;inset:0}
+.scelte span{display:block;padding:13px 6px;border:2px solid var(--ink);background:#fff;text-align:center}
+.scelte input:checked+span{background:var(--pink)}
+.scelte input:focus-visible+span{outline:3px solid var(--wine);outline-offset:3px}
+.conta{display:flex;align-items:center;gap:6px}
+.conta button{width:52px;height:52px;border:2px solid var(--ink);background:#fff;color:inherit;font:700 24px/1 Nunito,sans-serif;cursor:pointer}
+.conta button:disabled{opacity:.35;cursor:default}
+.conta output{width:56px;text-align:center;font-weight:700;font-size:22px}
+.persona+.persona{margin-top:20px}.persona .scelte{margin-top:10px}
+.btn:disabled{opacity:.6;cursor:wait}
+#grazie p{font-size:19px;margin:0 0 20px}#grazie:focus{outline:0}
+.errore{color:var(--wine);font-weight:700}
+.aiuto{color:var(--soft);font-size:15px;margin:0}
+[hidden]{display:none!important}
+@media(min-width:900px){body{display:grid;grid-template-columns:auto 1fr}.scena{position:sticky;top:0;height:100vh;width:auto}main{width:100%;padding-top:9vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.nuvola{left:34%}.nuvola.b{left:60%}.traghetto{left:38%}.gabbiano{left:38%}.gabbiano.b{left:58%}}
+</style>
+</head>
+<body>
+<button class="scena" type="button" aria-label="Giorgio e Martina sul lungomare di Reggio Calabria: tocca per salutarli">
+  <span class="mare"></span><img class="nuvola" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAICAYAAADjoT9jAAAAQElEQVR4nGNkIAL8////P7oYIyMjIzF6GUk1mFSLGMkxlBSLGKlhOD7LwIw7r79SxWBkoCLKDTabkRaGMwwrAADyyhfC7t031QAAAABJRU5ErkJggg==" alt=""><img class="nuvola b" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAICAYAAADjoT9jAAAAQElEQVR4nGNkIAL8////P7oYIyMjIzF6GUk1mFSLGMkxlBSLGKlhOD7LwIw7r79SxWBkoCLKDTabkRaGMwwrAADyyhfC7t031QAAAABJRU5ErkJggg==" alt=""><img class="traghetto" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAHCAYAAAAIy204AAAAY0lEQVR4nGNgIBKccLX/D8KE1DHhk/yPBNDFiHUIHIA0eedP/Y+PZsACGJE5ZNnMADWIkRFsFpO6V8V/EAYBn4JpYElSaRCAmQM2FcQg12XI4Oa2DogzQYCYGMQHLHYfBJsFAJz9VoinIU1vAAAAAElFTkSuQmCC" alt=""><span class="gabbiano"></span><span class="gabbiano b"></span><span class="davanti"></span><span class="noi"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAjCAYAAADv0ujUAAAEMUlEQVR4nOWYa0gVQRTHz734SCqtSHpokJVpplD5yauRiBW9MKmQCikoi7JCCoIyPyl9CArpSRlU2APRFAkro272QetDt4LILr4S0jSMSgsUjYwz3rPMzs7O7hXFD/1h2N1zZvb+5uyZObvXAQq5Fi0bNvM1tLxzwATIoQINmTIIsZEzdT5vxzd27P8dNCHgDhmsDFQGTeBW0C7Fk/J30g4ZLIqACc4s0ipolw+0908/u148f6HO39Teyo5hASG2wQPMHARUU3qGHTdkH7e6lwG21wSUhHaEpn44xgraIctbgjQTDy/LZRlsU3sreB6c1cYlbjpm8FO0VdC6CNuBRfF9EJ6gzXTvwkGDDeER+kjpbUiNnA51HT/g0Mok5hvq/c6C193WCfOWJ+jgnTDOavJFzkoEayUnPUJ3VZHOgZGT5a3MjmPNdgIPlwYyX9LPBoiPirUFqwGjerwfdY/66dsP0N0zYBgg2nEMjlVp++HLrJnZVZOSAmOSZ524o3PER8pXtsyOY1ULpfJ5DTQ1e23bVdItukuFRbBvWw4Exs4Cz+Pzmp0iGB67RGcf8n6Fa+Ullj8S78fk/QJGISw/AZlyC04Z+pppyPsVXhXna33FyaMfm0yzF0TA57fvh/mdwgCMkASEOlr2Uuc/l5VkOSFegdyk6gruwtqqkdSrzdwJqYU7bE1aWZq3rJhk6LR0cAE7fghqM/juvxkw5C9fOFD8okJoFMKKRYQKxwuPW7sW92LT+i8DF0FRKtjFvtIrQvPiKx5f7QjaEpiHrm+sY9cd1SMLKzIjhx2T41KlsDywCIAS9/q0zJHUEyeoAg6QgfZFJOtuXFv0jB33+IDJ7wIYNgPnYd0CKInsCI7Qdqqik4dFEIIJnxsFCavzDQPQhj4CxyarcuIbWnBMCmtm17IxJNwpDMC8QjvroefLJw2MF9rct/ayPjJhtDGqZtEKloCSxHSQSfnyg9Co9JO/WCPb7it5qmEadBiXDpT3vMiGfai/CtYSGJW26zo8PT2VNTxHeSonWw0z5HX04WXw89JDdo4TxnO08SorL4VRf3GQMKJ34tK189Fov7sCiv+ugWm560egfWG6eaCYXYekh9q+l6334Rubq/yGxYVY31jH8vVq2ladj4dHWOyDfbO2ZfsH/PriOtZEbbysf3RW/UUFx6RAnvMJA0RQEtrMFqDsncIAPFai6JK6mpvZ4ydYOqINfaSK6hJYlZgGKhnKKp2LxUMUv62JH6Ai7JzoaOW9+D54vjUjR1fpMMJU8XSLjn5YLAQEJ05iIv6uco7lzcTojkYYaVVqjPtX81jLOZ7R7bKRvyjswy8+VZT/zwi7xiB3RVGUxWLilL6A9/fBcMsjrZF4G/YRdxP+sYpbFZj0kYnssnSSvkuEhchru5kdt7fkuFTlf8CjFd47MGyGdv0PhDBg8wTNw50AAAAASUVORK5CYII=" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAjCAYAAADv0ujUAAAEIElEQVR4nOWYf0gUQRTH3x3+SCqtKPplkJZpVmD1l2eRHFb0C5OMo0IKyqLMkIKgsr+SgqAQSqMMKsxEtCSiwqjD/tD+yQqiOjQtSDMpKiswNLp4471ldnZmdk8U/+gLy+y+ebP3mbdv5u2eCzTyzE0Lqvqa375wwSjIpQONGdcPKfGTTX2Bzi+s7fsVNSrgLhmsDFQGTeB20B7Nkwp30i4ZLIqACU4VaR20JwTa+6ePXc+bPcfU3/q+nbVxETGOwSNUHQR0t/I0a9flHba7lwW2VwFKQjtCkx+OsYN2yfKWIFXi4WW5LINtfd8OLXfOGOOWbjhk6ado66BNEXYCi+J9EJ6gVao+t89iQ3iEPlB5HTLjJ0Jj5zfYvzyd9Q30fmXB+9TRBbMWLzLBu2GE1RqKnJ0I1k5ueoT++hJTB0ZOlrcyO45V7QQtXBrI+tK/N8PChBRwKiMlPgfemB61KjVEO17jWJ22FJZLU4PslB6OgTHJfUfAFGVvTjFrxcjL7L4jVdqFUi3JYZ3dFphUdqIEdm/Oh8iUqSYgiuCUlPkm+0CgBy7VVtj+iDeMyYcFjEJYfgIyFRwvtviqNBDogYZThYavOHnsx0OmaYkz4cPzl0F+p7AAIyQBoQ7WPDH1n/Wl206IVyQ3qcbjN2B1fRU7b8jZBpkntjqatLY0b1oyxuK0oD+Rta+iOix9N5/9tuQvXzjEnQKhUQhL4hccFo7HLX7jWtyLlfVfBi6ConSw80KlV4TmxVc8vtoRtC0wD930upFdd94eXFjx2fmszUjNlMLywCKAbtGJE9QBR8hAf8zMMN24oeQRa3eGgKnfAxBUgfOwfsUuQHYER2gnVdHNwyIIwUyZkQCLVh6zDEAb9hE4HrIqJ76hRScvY4fqWjaGhDuFBZhXbFcTfP74zgDjhTb/tV3MRyaMNkZVFa1oCShJTAeZtC8/CI3KOvqTHWTbcaFIN8yAjuPSgfKeF9nQh/x1sLbAKO/2y/Dw5Hh24Dmq5dZYu2GWvE4qTIPvZffYOU4Yz9HGq6a2Eob8xUHCiFalZhnnQ9Eefx2U/l0FEwrWDkKHwnR1bym7jsmKdXwvR+/DVzbWhw2LC7HpdSPL14veXFMfD4+w6IO+vs154QE/Pb+GHaLWl5sfnZ2/qOjkZVDkfsAAEZSENtUClL1TWICHSxRdUndbG3v8BEst2rCPVHe7AlYs9YJOlrJK52LxEMVva+IHqAg7PSlJey/eB89zs/NNlQ4jTBXPtOjoh8VCQHDiJEbj7yr3cN5MjO5QhJHWpcaIfzUPt9wjGd1uB/mLQh9+8emi/H9G2DMMuSuKoiwWE7f0BbzvBwTf3jcOEm9DH3E34R+ruFWBwkcmssvSSfouERcjr+0qO25vGamZ2v+Ahyq8d2TcJOP6H71bYDUm0yGkAAAAAElFTkSuQmCC" alt=""></span>
+</button>
+<main>
+  <header>
+    <h1>Giorgio <span>&</span>&nbsp;Martina</h1>
+    <p>Domenica 13 giugno 2027, ore 18<br>Reggio Calabria</p>
+    <a class="btn" href="#conferma">Conferma la presenza</a>
+  </header>
+  <section><h2>Dove e quando</h2><dl id="posti"></dl>
+    <p class="luogo"><strong id="luogo"></strong><br><span id="indirizzo"></span></p>
+    <a class="btn chiaro" id="mappa" target="_blank" rel="noopener">Apri la mappa</a><p id="note" hidden></p></section>
+  <section id="conferma">
+    <h2>Ci sarai?</h2>
+    <form>
+      <fieldset><legend>La tua risposta</legend><div class="scelte">
+        <label><input type="radio" name="si" value="1" checked><span>Sì, ci sarò</span></label>
+        <label><input type="radio" name="si" value="0"><span>Non riesco</span></label></div></fieldset>
+      <div><span class="et" id="etq">Per quante persone rispondi?</span>
+        <div class="conta" role="group" aria-labelledby="etq"><button type="button" id="meno" aria-label="Una persona in meno">−</button><output id="quanti" aria-live="polite">1</output><button type="button" id="piu" aria-label="Una persona in più">+</button></div></div>
+      <div id="persone"></div>
+      <div><label for="cibo" id="etcibo">Allergie o esigenze a tavola</label><textarea id="cibo" rows="2" maxlength="500" placeholder="Facoltativo. Scrivi anche di chi."></textarea></div>
+      <button class="btn" id="invia">Invia la risposta</button>
+      <p class="aiuto" id="aiuto" role="status">Usiamo questi dati solo per organizzare il matrimonio.</p>
+    </form>
+    <div id="grazie" tabindex="-1" hidden><p></p><button type="button" class="btn chiaro">Invia un'altra risposta</button></div>
+  </section>
+</main>
+<script>
+const $=q=>document.querySelector(q), scena=$('.scena');
+$('#luogo').textContent=DATI.luogo;$('#indirizzo').textContent=DATI.indirizzo;
+$('#mappa').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(DATI.luogo+', '+DATI.indirizzo);
+for(const [q,c] of DATI.programma){const b=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
+  b.className='posto';dt.textContent=q;dd.textContent=c;b.append(dt,dd);$('#posti').append(b)}
+if(DATI.note){$('#note').textContent=DATI.note;$('#note').hidden=false}
+if(DATI.entroIl)$('#conferma h2').insertAdjacentText('afterend','Rispondici entro il '+DATI.entroIl+'.');
+const cuore='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="#d9486b" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>');
+function saluta(){scena.classList.remove('ciao');void scena.offsetWidth;scena.classList.add('ciao');
+  for(let i=0;i<5;i++)setTimeout(()=>{const c=new Image();c.src=cuore;c.alt='';c.className='cuore';c.style.cssText=`left:${30+i*8}%;top:${56-(i%2)*5}%`;scena.append(c);setTimeout(()=>c.remove(),1600)},i*110)}
+scena.onclick=saluta;
+const viene=()=>$('[name=si]:checked').value==='1';
+let n=0;
+function aggiungi(){const i=++n,b=document.createElement('div');b.className='persona';
+  b.innerHTML=`<label for="n${i}">${i===1?'Il tuo nome e cognome':'Nome e cognome della persona '+i}</label><input id="n${i}" maxlength="80" required ${i===1?'autocomplete="name"':'autocomplete="off"'}>`+
+    (i===1?'':`<div class="scelte menu" role="radiogroup" aria-label="Menù della persona ${i}"><label><input type="radio" name="m${i}" value="0" checked><span>Adulto</span></label><label><input type="radio" name="m${i}" value="1"><span>Bambino</span></label></div>`);
+  $('#persone').append(b);aggiorna()}
+function togli(){$('#persone').lastElementChild.remove();n--;aggiorna()}
+function aggiorna(){$('#quanti').textContent=n;$('#meno').disabled=n<2;$('#piu').disabled=n>9;
+  document.querySelectorAll('.menu').forEach(m=>m.hidden=!viene());
+  $('#etcibo').textContent=viene()?'Allergie o esigenze a tavola':'Vuoi lasciarci un messaggio?';
+  $('#cibo').placeholder=viene()?'Facoltativo. Scrivi anche di chi.':'Facoltativo'}
+$('#piu').onclick=()=>{aggiungi();$('#n'+n).focus()};$('#meno').onclick=togli;
+document.querySelectorAll('[name=si]').forEach(r=>r.onchange=aggiorna);aggiungi();
+function avviso(t,e){$('#aiuto').textContent=t;$('#aiuto').classList.toggle('errore',!!e)}
+$('form').onsubmit=async e=>{e.preventDefault();
+  const persone=[];
+  for(let i=1;i<=n;i++){const c=$('#n'+i);c.value=c.value.trim();if(!c.value){c.reportValidity();return}
+    persone.push({nome:c.value,bambino:i>1&&$(`[name=m${i}]:checked`).value==='1'})}
+  if(!DATI.modulo){avviso('Anteprima: il modulo non è ancora collegato, la risposta non è stata inviata.',1);return}
+  const si=viene(),b=$('#invia');b.disabled=true;b.textContent='Invio in corso…';
+  try{
+    const r=await fetch(DATI.modulo,{method:'POST',body:JSON.stringify({viene:si,persone,note:$('#cibo').value})});
+    if(!(await r.json()).ok)throw 0;
+    $('#grazie p').textContent=si?'Risposta ricevuta. Non vediamo l\'ora di festeggiare con '+(n>1?'voi!':'te!'):'Risposta ricevuta. Ci mancher'+(n>1?'ete!':'ai!');
+    $('form').hidden=true;$('#grazie').hidden=false;$('#grazie').focus();
+    if(si){scena.scrollIntoView({block:'start'});saluta()}
+  }catch(x){avviso('Non siamo riusciti a inviare la risposta. Controlla la connessione e riprova.',1)}
+  finally{b.disabled=false;b.textContent='Invia la risposta'}};
+$('#grazie button').onclick=()=>{$('form').reset();while(n>1)togli();aggiorna();avviso('Usiamo questi dati solo per organizzare il matrimonio.');$('#grazie').hidden=true;$('form').hidden=false;$('#n1').focus()};
+</script>
+</body></html>
