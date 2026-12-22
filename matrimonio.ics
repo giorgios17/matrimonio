@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Giorgio e Martina//Matrimonio//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:matrimonio-giorgio-martina-20270613
+DTSTAMP:20261222T120000Z
+DTSTART:20270613T160000Z
+DTEND:20270613T220000Z
+SUMMARY:Matrimonio di Giorgio e Martina
+LOCATION:Casale 1890 - Tenuta Tramontana\, Contrada Mirto\,
+  89135 Sambatello (RC)
+URL:https://giorgios17.github.io/matrimonio/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Matrimonio di Giorgio e Martina
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

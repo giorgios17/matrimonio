@@ -409,3 +409,8 @@ if __name__=='__main__':
     for x,y in((30,9),(44,32)): s.alpha_composite(e['gabbiano'].crop((0,0,7,4)),(x,y))
     s.alpha_composite(davanti(w,h)); s.alpha_composite(couple(),(15,70))
     s.convert('RGB').save(OUT+'/cartolina.png')
+    # anteprima del link (WhatsApp ecc.): stessi disegni, formato largo
+    w,h=150,79
+    s=dietro(w,h,1); s.alpha_composite(e['nuvola'],(98,5)); s.alpha_composite(e['traghetto'],(20,h-52))
+    s.alpha_composite(davanti(w,h)); s.alpha_composite(couple(),(53,h-41))
+    s.convert('RGB').resize((1200,632),0).crop((0,0,1200,630)).save(OUT+'/anteprima.png')
